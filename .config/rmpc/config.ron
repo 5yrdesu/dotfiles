@@ -27,6 +27,10 @@
             "2": SwitchToTab("Folders"),
             "3": SwitchToTab("Queue"),
             "4": SwitchToTab("Find"),
+            "O": ExternalCommand(command: [
+                "python3", "-c",
+                "import json, os, subprocess; f = json.loads(subprocess.check_output(['rmpc', 'song'])).get('file'); d = os.path.dirname(os.path.realpath(os.path.expanduser('~/Music/' + f))) if f else ''; d and subprocess.Popen(['luciole', d], start_new_session=True)",
+            ]),
         },
     ),
     tabs: [
