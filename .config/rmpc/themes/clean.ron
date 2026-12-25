@@ -10,6 +10,18 @@
         marker: "*",
         ellipsis: "...",
     ),
+    cava: (
+        bar_width: 2,
+        bar_spacing: 1,
+        orientation: Bottom,
+        bar_color: Rows([
+            "blue",
+            "blue",
+            "cyan",
+            "cyan",
+            "yellow",
+        ]),
+    ),
     browser_song_format: [
         (
             kind: Group([
@@ -53,7 +65,48 @@
                             pane: Pane(AlbumArt),
                         ),
                         (
-                            size: "10",
+                            size: "7",
+                            borders: "LEFT | RIGHT | TOP",
+                            border_symbols: Inherited(parent: Rounded, top_left: "├", top_right: "┤"),
+                            border_title: [(kind: Text(" Song Info "))],
+                            border_title_alignment: Center,
+                            pane: Split(
+                                direction: Horizontal,
+                                panes: [
+                                    (size: "1", pane: Pane(Empty())),
+                                    (
+                                        size: "100%",
+                                        pane: Split(
+                                            direction: Vertical,
+                                            panes: [
+                                                (size: "1", pane: Component("np_title")),
+                                                (size: "1", pane: Component("np_artist")),
+                                                (size: "1", pane: Component("np_album")),
+                                                (size: "1", pane: Component("np_date")),
+                                                (size: "1", pane: Component("np_track")),
+                                                (size: "1", pane: Component("np_quality")),
+                                            ],
+                                        ),
+                                    ),
+                                    (size: "1", pane: Pane(Empty())),
+                                ],
+                            ),
+                        ),
+                        (
+                            size: "6",
+                            borders: "LEFT | RIGHT | TOP",
+                            border_symbols: Inherited(parent: Rounded, top_left: "├", top_right: "┤"),
+                            pane: Split(
+                                direction: Horizontal,
+                                panes: [
+                                    (size: "1", pane: Pane(Empty())),
+                                    (size: "100%", pane: Pane(Cava)),
+                                    (size: "1", pane: Pane(Empty())),
+                                ],
+                            ),
+                        ),
+                        (
+                            size: "7",
                             borders: "ALL",
                             border_symbols: Inherited(parent: Rounded, top_left: "├", top_right: "┤"),
                             border_title: [(kind: Text(" Now Playing "))],
@@ -67,9 +120,6 @@
                                         pane: Split(
                                             direction: Vertical,
                                             panes: [
-                                                (size: "1", pane: Component("np_title")),
-                                                (size: "1", pane: Component("np_album")),
-                                                (size: "1", pane: Pane(Empty())),
                                                 (size: "1", pane: Component("np_state_time")),
                                                 (size: "1", pane: Pane(ProgressBar)),
                                                 (size: "1", pane: Pane(Empty())),
@@ -90,18 +140,72 @@
     components: {
         "np_title": Pane(Property(
             content: [
+                (kind: Text("Title:    "), style: (fg: "blue", modifiers: "Dim")),
                 (kind: Property(Song(Title)), style: (modifiers: "Bold"),
                     default: (kind: Text("No Song"), style: (modifiers: "Bold"))),
             ],
-            align: Center,
+            align: Left,
+            scroll_speed: 1,
+        )),
+        "np_artist": Pane(Property(
+            content: [
+                (kind: Text("Artist:   "), style: (fg: "blue", modifiers: "Dim")),
+                (kind: Property(Song(Artist)), style: (fg: "cyan"),
+                    default: (kind: Text("—"), style: (fg: "blue", modifiers: "Dim"))),
+            ],
+            align: Left,
             scroll_speed: 1,
         )),
         "np_album": Pane(Property(
             content: [
+                (kind: Text("Album:    "), style: (fg: "blue", modifiers: "Dim")),
                 (kind: Property(Song(Album)), style: (fg: "yellow"),
                     default: (kind: Text("—"), style: (fg: "blue", modifiers: "Dim"))),
             ],
-            align: Center,
+            align: Left,
+            scroll_speed: 1,
+        )),
+        "np_date": Pane(Property(
+            content: [
+                (kind: Text("Date:     "), style: (fg: "blue", modifiers: "Dim")),
+                (kind: Property(Song(Other("date"))),
+                    default: (kind: Text("—"), style: (fg: "blue", modifiers: "Dim"))),
+            ],
+            align: Left,
+            scroll_speed: 1,
+        )),
+        "np_track": Pane(Property(
+            content: [
+                (kind: Text("Track:    "), style: (fg: "blue", modifiers: "Dim")),
+                (kind: Group([
+                    (kind: Text("Disc ")),
+                    (kind: Property(Song(Disc))),
+                    (kind: Text(" · "), style: (fg: "blue", modifiers: "Dim")),
+                ])),
+                (kind: Group([
+                    (kind: Text("#")),
+                    (kind: Property(Song(Track))),
+                ])),
+            ],
+            align: Left,
+            scroll_speed: 1,
+        )),
+        "np_quality": Pane(Property(
+            content: [
+                (kind: Text("Format:   "), style: (fg: "blue", modifiers: "Dim")),
+                (kind: Property(Song(FileExtension)),
+                    default: (kind: Text("—"), style: (fg: "blue", modifiers: "Dim"))),
+                (kind: Group([
+                    (kind: Text(" · "), style: (fg: "blue", modifiers: "Dim")),
+                    (kind: Property(Song(Other("format")))),
+                ])),
+                (kind: Group([
+                    (kind: Text(" · "), style: (fg: "blue", modifiers: "Dim")),
+                    (kind: Property(Status(Bitrate))),
+                    (kind: Text(" kbps")),
+                ])),
+            ],
+            align: Left,
             scroll_speed: 1,
         )),
         "np_state_time": Split(
