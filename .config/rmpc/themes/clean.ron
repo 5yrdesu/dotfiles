@@ -3,6 +3,13 @@
 #![enable(unwrap_variant_newtypes)]
 (
     browser_column_widths: [0, 50, 50],
+    level_styles: (
+        info: (fg: "black", bg: "blue", modifiers: "Bold"),
+        warn: (fg: "black", bg: "yellow", modifiers: "Bold"),
+        error: (fg: "white", bg: "red", modifiers: "Bold"),
+        debug: (fg: "black", bg: "green"),
+        trace: (fg: "black", bg: "magenta"),
+    ),
     symbols: (
         song: "",
         dir: "",

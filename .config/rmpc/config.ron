@@ -31,6 +31,14 @@
                 "python3", "-c",
                 "import json, os, subprocess; f = json.loads(subprocess.check_output(['rmpc', 'song'])).get('file'); d = os.path.dirname(os.path.realpath(os.path.expanduser('~/Music/' + f))) if f else ''; d and subprocess.Popen(['luciole', d], start_new_session=True)",
             ]),
+            "u": ExternalCommand(command: [
+                "sh", "-c",
+                "rmpc remote status 'Updating library...' --level warn --timeout 10000 && rmpc update",
+            ]),
+            "U": ExternalCommand(command: [
+                "sh", "-c",
+                "rmpc remote status 'Rescanning library...' --level warn --timeout 10000 && rmpc rescan",
+            ]),
         },
     ),
     tabs: [
